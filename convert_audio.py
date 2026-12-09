@@ -39,6 +39,7 @@ CATEGORY_PREFIXES = {
     "sheep": ("mob/sheep",),
     "chicken": ("mob/chicken",),
     "horse": ("mob/horse",),
+    "zombiehorse": ("mob/horse/zombie",),
     "allay": ("mob/allay",),
     "parrot": ("mob/parrot",),
     "cat": ("mob/cat",),
@@ -47,8 +48,6 @@ CATEGORY_PREFIXES = {
     "bat": ("mob/bat",),
     "ghast": ("mob/ghast",),
     "happyghast": ("mob/happy_ghast",),
-    "happyghastplusbaby": ("mob/happy_ghast",),
-    "ghastling": ("mob/ghastling",),
     "piglin": ("mob/piglin",),
     "blaze": ("mob/blaze",),
     "zombifiedpiglin": ("mob/zombified_piglin",),
@@ -201,6 +200,8 @@ def category_for_path(source: Path, source_root: Path) -> str:
     for folder in folders:
         if folder in {"misc", "random", "player", "playerandrandomotherstuff"}:
             return "misc"
+        if folder in {"happyghast", "happyghastplusbaby"}:
+            return "happyghast"
         if folder in CATEGORY_PREFIXES:
             return folder
         if folder == "wolf":
@@ -331,6 +332,19 @@ def target_candidates(category: str, stem: str) -> list[str]:
             return [target]
         return []
 
+    if category in {"horse", "zombiehorse"}:
+        prefix_order = (
+            ("mob/horse/zombie", "mob/horse")
+            if category == "zombiehorse"
+            else ("mob/horse", "mob/horse/zombie")
+        )
+        return list(
+            dict.fromkeys(
+                f"{prefix}/{name}"
+                for prefix in prefix_order
+            )
+        )
+
     if category == "catroyal":
         royal_purreow = re.fullmatch(r"royalpurreow([1-3])", name)
         if royal_purreow:
@@ -346,7 +360,7 @@ def target_candidates(category: str, stem: str) -> list[str]:
             paths.append(f"mob/ghastling/{name}")
         elif name == "death":
             paths.append("mob/ghastling/death")
-        for prefix in CATEGORY_PREFIXES[category]:
+        for prefix in CATEGORY_PREFIXES["happyghast"]:
             paths.insert(0, f"{prefix}/{name}")
         return paths
 
@@ -617,7 +631,11 @@ def main() -> int:
         )
         return 1
 
-    category_filter = {normalize_name(item) for item in args.only_category}
+    category_filter = {
+        "happyghast" if normalize_name(item) in {"happyghast", "happyghastplusbaby"}
+        else normalize_name(item)
+        for item in args.only_category
+    }
     event_filter = set(args.only_event)
     failures = 0
     recordings: list[Recording] = []
@@ -646,6 +664,16 @@ def main() -> int:
         for asset in recording.asset_paths:
             if recording not in recordings_by_asset.setdefault(asset, []):
                 recordings_by_asset[asset].append(recording)
+
+    for asset, candidates in recordings_by_asset.items():
+        if asset.startswith("mob/horse/zombie/"):
+            zombiehorse_recordings = [
+                recording
+                for recording in candidates
+                if recording.category == "zombiehorse"
+            ]
+            if zombiehorse_recordings:
+                recordings_by_asset[asset] = zombiehorse_recordings
 
     custom_event_assets: dict[str, list[str]] = {}
     custom_event_sources: dict[str, dict[str, list[Recording]]] = {}

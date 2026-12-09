@@ -56,7 +56,7 @@ Sounds/
 
 Wolf variant folders can be `Classic`, `Big`, `Cute`, `Puglin`, `Angry`,
 `Grumpy`, or `Sad`. Other category folders include names such as `Iron Golem`,
-`Wandering Trader`, and `Happy Ghast plus baby`. Use `misc/` for the
+`Wandering Trader`, `Zombie Horse`, and `Happy Ghast plus baby`. Use `misc/` for the
 miscellaneous/player sounds, such as `hit1`, `click`, `explode1`, `trigger`,
 and `harp2`.
 
@@ -115,11 +115,18 @@ events use the regular Cat assets, so replacing them also affects regular Cats.
 Minecraft's Drowned and Piglin hurt events have only three asset slots; a
 fourth recording (for example `hurt4`) is reported as unmatched.
 
-Happy Ghast `ambient1`-`ambient14`, `hurt1`-`hurt6`, and `death` recordings
-also populate the corresponding Ghastling sounds. Ambient recordings are
-renamed to the Ghastling `ghastling1`-`ghastling14` asset names; hurt and death
-keep their names. Additional ambient slots beyond Ghastling's seven are not
-created because Minecraft has no matching Ghastling assets for them.
+Horse and Zombie Horse recordings are interchangeable. A recording in either
+folder can populate the corresponding regular Horse or Zombie Horse assets.
+For each Zombie Horse asset, a recording in `Zombie Horse/` takes precedence;
+recordings in `Horse/` are used only when no corresponding Zombie Horse recording
+exists.
+
+Recordings under either `Happy Ghast` or `Happy Ghast plus baby` are categorized
+as Happy Ghast. Their `ambient1`-`ambient14`, `hurt1`-`hurt6`, and `death`
+recordings also populate the corresponding Ghastling sounds. Ambient recordings
+are renamed to the Ghastling `ghastling1`-`ghastling14` asset names; hurt and
+death keep their names. Additional ambient slots beyond Ghastling's seven are
+not created because Minecraft has no matching Ghastling assets for them.
 
 ## Usage
 
