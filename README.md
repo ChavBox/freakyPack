@@ -59,8 +59,7 @@ Sounds/
 
 Wolf variant folders can be `Classic`, `Big`, `Cute`, `Puglin`, `Angry`,
 `Grumpy`, or `Sad`. Other category folders include names such as `Iron Golem`,
-`Wandering Trader`, `Zombie Horse`, and `Happy Ghast plus baby`. `Happy Ghast`
-and `Happy Ghast plus baby` are both categorized as Happy Ghast. Use `misc/`
+`Wandering Trader`, `Zombie Horse`, and `Happy Ghast plus baby`. Use `misc/`
 for miscellaneous/player sounds, such as `hit1`, `click`, `explode1`, `trigger`,
 and `harp2`.
 
@@ -128,12 +127,12 @@ For each Zombie Horse asset, a recording in `Zombie Horse/` takes precedence;
 recordings in `Horse/` are used only when no corresponding Zombie Horse recording
 exists.
 
-Recordings under either `Happy Ghast` or `Happy Ghast plus baby` are categorized
-as Happy Ghast. Their `ambient1`-`ambient14`, `hurt1`-`hurt6`, and `death`
-recordings also populate the corresponding Ghastling sounds. Ambient recordings
-are renamed to the Ghastling `ghastling1`-`ghastling14` asset names; hurt and
-death keep their names. Additional ambient slots beyond Ghastling's seven are
-not created because Minecraft has no matching Ghastling assets for them.
+Recordings under `Happy Ghast plus baby` are categorized as Happy Ghast. Their
+`ambient1`-`ambient14`, `hurt1`-`hurt6`, and `death` recordings also populate
+the corresponding Ghastling sounds. Ambient recordings are renamed to the
+Ghastling `ghastling1`-`ghastling14` asset names; hurt and death keep their
+names. Additional ambient slots beyond Ghastling's seven are not created
+because Minecraft has no matching Ghastling assets for them.
 
 ## Usage
 
