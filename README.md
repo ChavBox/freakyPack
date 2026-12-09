@@ -1,10 +1,10 @@
 # Minecraft sound resource pack
 
 `convert_audio.py` builds Minecraft Java Edition sound replacements from
-recordings in `Sounds/`. It does **not** read `Mob Sounds.md`; that document is
+recordings in `Sounds/`. It does **not** read `mobSounds.md`; that document is
 for reference only. The script uses the input folder names and file basenames,
-the Minecraft installation's `sounds.json`, and the selected Minecraft asset
-index to find replacement paths.
+the Minecraft asset index, and vanilla `sounds.json` event definitions to find
+replacement paths.
 
 ## Dependencies
 
@@ -48,6 +48,9 @@ Sounds/
 ├── Cat/
 │   └── Royal/
 │       └── ambient1.mp3
+├── Zombie Horse/
+│   ├── idle1.mp3
+│   └── death.mp3
 └── misc/
     ├── hit1.mp3
     ├── click.wav
@@ -56,8 +59,9 @@ Sounds/
 
 Wolf variant folders can be `Classic`, `Big`, `Cute`, `Puglin`, `Angry`,
 `Grumpy`, or `Sad`. Other category folders include names such as `Iron Golem`,
-`Wandering Trader`, `Zombie Horse`, and `Happy Ghast plus baby`. Use `misc/` for the
-miscellaneous/player sounds, such as `hit1`, `click`, `explode1`, `trigger`,
+`Wandering Trader`, `Zombie Horse`, and `Happy Ghast plus baby`. `Happy Ghast`
+and `Happy Ghast plus baby` are both categorized as Happy Ghast. Use `misc/`
+for miscellaneous/player sounds, such as `hit1`, `click`, `explode1`, `trigger`,
 and `harp2`.
 
 Files are matched against vanilla asset names within the category's Minecraft
@@ -99,21 +103,24 @@ Explicitly recorded slots are kept, while missing custom variants are filled
 randomly from both event-specific recordings and recordings mapped to the
 corresponding shared/default slots. The converter writes custom OGGs to
 `assets/minecraft/sounds/custom/` and adds or updates event definitions in
-`assets/minecraft/sounds.json`. If no event-specific recordings are present,
-the shared/default recordings are also copied into separate custom assets so
-the events are independently overridable. Unrecorded custom variants are
-filled from that event's available recordings. Existing unrelated event
-definitions in `sounds.json` are preserved. Overrides are generated when
-matching recordings exist for either the event-specific names or its shared
-vanilla assets.
+`assets/minecraft/sounds.json` inside the resource pack. It reads the
+installation's vanilla `sounds.json` only to identify event slot names; it does
+not modify Minecraft's local copy. The resulting resource pack and its
+`sounds.json` can therefore be distributed and used in another Minecraft
+installation. If no event-specific recordings are present, the shared/default
+recordings are also copied into separate custom assets so the events are
+independently overridable. Unrecorded custom variants are filled from that
+event's available recordings. Existing unrelated event definitions in the pack's
+`sounds.json` are preserved. Overrides are generated when matching recordings
+exist for either the event-specific names or their shared vanilla assets.
 
 Cat Royal `royal_purreow1`-`royal_purreow3` recordings map to the Royal Cat
 ambient assets `ambient1`, `ambient4`, and `ambient5`, respectively, because
 those are the assets used by Minecraft's Royal Cat purreow event. They overlap
 with the corresponding Royal Cat ambient recordings. Royal Cat purr and hiss
 events use the regular Cat assets, so replacing them also affects regular Cats.
-Minecraft's Drowned and Piglin hurt events have only three asset slots; a
-fourth recording (for example `hurt4`) is reported as unmatched.
+Numbered recordings are checked against the selected Minecraft version's actual
+slot count; an out-of-range recording is reported as unmatched.
 
 Horse and Zombie Horse recordings are interchangeable. A recording in either
 folder can populate the corresponding regular Horse or Zombie Horse assets.
